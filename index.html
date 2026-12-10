@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Security: only this app's own scripts run; fonts are the only third-party resource. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ff8fb1">
+  <meta name="description" content="A fresh affirmation and uplifting post, every day.">
+  <title>Daily Bloom</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Daily Bloom</h1>
+      <p id="date" class="date"></p>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Choose what to see">
+      <button class="tab" role="tab" data-view="affirmation" aria-selected="true">Affirmation</button>
+      <button class="tab" role="tab" data-view="post" aria-selected="false">Uplifting post</button>
+      <button class="tab" role="tab" data-view="saved" aria-selected="false">Saved &#9825;</button>
+    </nav>
+
+    <section id="card-view" class="card" aria-live="polite">
+      <p id="label" class="label">Today's affirmation</p>
+      <p id="text" class="text"></p>
+      <div class="actions">
+        <button id="btn-new" class="btn">Another &#10047;</button>
+        <button id="btn-save" class="btn" aria-pressed="false">&#9825; Save</button>
+        <button id="btn-share" class="btn">Share</button>
+      </div>
+      <button id="btn-today" class="link" hidden>Back to today's</button>
+    </section>
+
+    <section id="saved-view" class="saved" hidden>
+      <p id="saved-empty" class="empty">Nothing saved yet. Tap &#9825; on anything that speaks to you.</p>
+      <ul id="saved-list" class="saved-list"></ul>
+    </section>
+
+    <p id="toast" class="toast" role="status" hidden></p>
+  </main>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
